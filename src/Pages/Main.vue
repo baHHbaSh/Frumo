@@ -12,7 +12,7 @@
                 <p class="dark-text bold">Вкусняшки каждый день!</p>
             </section>
             <section>
-                <button>
+                <button @click="$router.push('/login')">
                     <p></p>
                     <p>Начать</p>
                     <p>→</p>
