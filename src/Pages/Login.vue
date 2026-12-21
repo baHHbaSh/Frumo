@@ -5,10 +5,6 @@ const form = ref({
     email: '',
     password: ''
 })
-
-const handleLogin = () => {
-    this.$router.push("/shop");
-}
 </script>
 
 <template>
@@ -23,7 +19,7 @@ const handleLogin = () => {
         </section>
 
         <section>
-            <form @submit.prevent="handleLogin" class="v aleft">
+            <form @submit.prevent="$router.push('/shop')" class="v aleft">
                 <label for="email" class="dark-text">Email</label>
                 <input id="email" v-model="form.email" type="email" required />
 

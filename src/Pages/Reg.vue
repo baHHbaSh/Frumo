@@ -22,7 +22,7 @@ const handleSubmit = () => {
         </section>
 
         <section>
-            <form @submit.prevent="handleSubmit">
+            <form @submit.prevent="$router.push('/login')">
                 <label for="email" class="dark-text aleft">Почта</label>
                 <input id="email" v-model="form.email" type="email" required />
 
