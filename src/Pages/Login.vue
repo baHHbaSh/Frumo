@@ -32,12 +32,12 @@ const form = ref({
                     <p>→</p>
                 </button>
 
-                <router-link to="/forgot-password" class="dark-text">Забыли пароль?</router-link>
+                <a to="/forgot-password" class="dark-text" @click="alert('Ну что, удачи...')">Забыли пароль?</a>
             </form>
         </section>
 
         <section>
-            <button type="button" class="light-button" @click="$router.push('/reg')">
+            <button class="light-button" @click="$router.push('/reg')">
                 <p></p>
                 <p>Регистрация</p>
                 <p>→</p>

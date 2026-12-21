@@ -1,9 +1,6 @@
 <script setup>
 import OrderPP from '@/Components/OrderPP.vue'
 import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
 
 const products = ref([
     {
@@ -43,10 +40,12 @@ const removeFromCart = (item) => {
 }
 
 const totalPrice = computed(() => {
-    return products.value.reduce((sum, item) => sum + item.price * item.count, 0)
+    let Price = 0;
+    products.value.forEach(e => {Price += e.price * e.count});
+    return Price;
 })
 
-const isOrderOpen = ref(false)
+const isOrderOpen = ref(false);
 
 const cartItems = computed(() => {
     return products.value.filter(item => item.count > 0)
@@ -54,7 +53,6 @@ const cartItems = computed(() => {
 
 const goToOrder = () => {
     if (totalPrice.value === 0) {
-        alert('Добавьте хотя бы одно блюдо в корзину')
         return
     }
     isOrderOpen.value = true
@@ -77,12 +75,12 @@ const goToOrder = () => {
 
                 <div class="h sb">
                     <p class="bold dark-text">{{ item.price }} ₽</p>
-                    <div class="h">
-                        <button type="button" @click="removeFromCart(item)">
+                    <div class="h green-bg round-section">
+                        <button class="light-button" @click="removeFromCart(item)">
                             <p>-</p>
                         </button>
                         <span class="bold dark-text">{{ item.count }}</span>
-                        <button type="button" @click="addToCart(item)">
+                        <button class="light-button" @click="addToCart(item)">
                             <p>+</p>
                         </button>
                     </div>
@@ -91,10 +89,11 @@ const goToOrder = () => {
         </section>
 
         <section>
-            <button type="button" @click="goToOrder">
+            <button class="down-button" @click="goToOrder">
                 <p>Перейти к оформлению</p>
                 <p>{{ totalPrice }} Руб</p>
             </button>
+            <div class="down"></div>
         </section>
     </main>
     <OrderPP
@@ -103,3 +102,25 @@ const goToOrder = () => {
             @close="isOrderOpen = false"
         />
 </template>
+
+<style lang="css" scoped>
+.round-section{
+    border-radius: 200px;
+    display: flex;
+    justify-content: space-between;
+}
+.round-section *{
+    height: fit-content;
+    margin: 0 10px;
+}
+.down-button{
+    position: fixed;
+    z-index: 20;
+    bottom: 10px;
+    width: 90%;
+    max-width: 1050px;
+}
+.down{
+    height: 50px;
+}
+</style>

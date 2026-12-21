@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const goToShop = () => {
-    router.push('/')
+    router.push('/shop')
 }
 </script>
 
