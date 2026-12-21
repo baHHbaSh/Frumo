@@ -59,7 +59,7 @@ button p{
     color: var(--white);
     font-size: var(--font-size);
 }
-input{
+input, select{
     border: 0;
     border-radius: 14px;
     font-size: var(--font-size);
@@ -76,6 +76,11 @@ article{
 }
 article > img{
     border-radius: 40px;
+}
+.f{
+    position: fixed;
+    z-index: 19;
+    background-color: #000;
 }
 .logo{
     font-family: 'Comic Sans MS';

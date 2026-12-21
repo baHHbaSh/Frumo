@@ -1,4 +1,5 @@
 <script setup>
+import OrderPP from '@/Components/OrderPP.vue'
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -45,11 +46,18 @@ const totalPrice = computed(() => {
     return products.value.reduce((sum, item) => sum + item.price * item.count, 0)
 })
 
+const isOrderOpen = ref(false)
+
+const cartItems = computed(() => {
+    return products.value.filter(item => item.count > 0)
+})
+
 const goToOrder = () => {
     if (totalPrice.value === 0) {
+        alert('Добавьте хотя бы одно блюдо в корзину')
         return
     }
-    router.push('/order')
+    isOrderOpen.value = true
 }
 </script>
 
@@ -89,4 +97,9 @@ const goToOrder = () => {
             </button>
         </section>
     </main>
+    <OrderPP
+            :is-open="isOrderOpen"
+            :items="cartItems"
+            @close="isOrderOpen = false"
+        />
 </template>
