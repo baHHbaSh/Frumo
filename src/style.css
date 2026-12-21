@@ -53,18 +53,104 @@ button{
     border: none;
     border-radius: 28px;
     padding: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 button p{
     margin: 0;
     color: var(--white);
     font-size: var(--font-size);
 }
-input, select{
+button:hover{
+    background-color: #1b362b;
+}
+button:active{
+    transform: scale(0.98);
+    background-color: #142920;
+}
+button:focus-visible{
+    outline: 3px solid var(--bg1);
+    outline-offset: 3px;
+}
+button:disabled{
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+input:not([type="checkbox"]), select{
     border: 0;
     border-radius: 14px;
     font-size: var(--font-size);
     padding: 20px 0;
+    background-color: var(--white);
+    color: var(--accent);
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
 }
+select{
+    cursor: pointer;
+}
+input:not([type="checkbox"]):hover, select:hover{
+    box-shadow: 0 0 0 2px var(--bg1);
+}
+input:not([type="checkbox"]):focus, select:focus{
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+    box-shadow: 0 4px 12px rgba(36, 70, 56, 0.15);
+}
+input:disabled, select:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+input[type="checkbox"]{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.2em;
+    height: 1.2em;
+    min-width: 1.2em;
+    padding: 0;
+    margin: 0;
+    background-color: var(--white);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+input[type="checkbox"]::after{
+    content: "";
+    width: 0.35em;
+    height: 0.65em;
+    border: solid var(--white);
+    border-width: 0 0.18em 0.18em 0;
+    transform: rotate(45deg) scale(0);
+    margin-bottom: 0.1em;
+    transition: transform 0.15s ease;
+}
+input[type="checkbox"]:hover{
+    box-shadow: 0 0 0 3px var(--bg1);
+}
+input[type="checkbox"]:active{
+    transform: scale(0.92);
+}
+input[type="checkbox"]:focus-visible{
+    outline: 3px solid var(--bg1);
+    outline-offset: 2px;
+}
+input[type="checkbox"]:checked{
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+input[type="checkbox"]:checked::after{
+    transform: rotate(45deg) scale(1);
+}
+input[type="checkbox"]:checked:hover{
+    background-color: #1b362b;
+    border-color: #1b362b;
+}
+
 img{
     width: 100%;
     height: auto;
@@ -89,6 +175,16 @@ article > img{
 .green-bg, .light-button{
     background-color: var(--bg1);
 }
+.light-button:hover{
+    background-color: #97af70;
+}
+.light-button:active{
+    background-color: #879f60;
+}
+.light-button:focus-visible{
+    outline-color: var(--accent);
+}
+
 .light-bg, body{
     background-color: var(--bg2);
 }

@@ -105,13 +105,13 @@ const goToOrder = () => {
 
 <style lang="css" scoped>
 .round-section{
-    border-radius: 200px;
+    border-radius: 28px;
     display: flex;
     justify-content: space-between;
+    width: 30%;
 }
 .round-section *{
     height: fit-content;
-    margin: 0 10px;
 }
 .down-button{
     position: fixed;
