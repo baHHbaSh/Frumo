@@ -28,8 +28,9 @@ section{
     align-items: center;
     flex-direction: column;
 }
-section > *{
+section > *, form > *, main > *{
     width: 100%;
+    margin-bottom: 30px;
 }
 main{
     display: flex;
@@ -42,12 +43,6 @@ main{
 }
 main > *:first-child{
     margin-top: 20px;
-}
-main > *:last-child{
-    margin-bottom: 20px;
-}
-main > *{
-    width: 100%;
 }
 
 button{
@@ -64,19 +59,25 @@ button p{
     color: var(--white);
     font-size: var(--font-size);
 }
+input{
+    border: 0;
+    border-radius: 14px;
+    font-size: var(--font-size);
+    padding: 20px 0;
+}
 
 .logo{
     font-family: 'Comic Sans MS';
 }
 
-.green-bg{
+.green-bg, .light-button{
     background-color: var(--bg1);
 }
 .light-bg, body{
     background-color: var(--bg2);
 }
 
-.green-text, body{
+.green-text, .light-button > p, body{
     color: var(--accent);
 }
 .white-text{
@@ -84,6 +85,9 @@ button p{
 }
 .dark-text{
     color: var(--dark-text);
+}
+.black-text{
+    color: var(--black);
 }
 .rounded{
     border-radius: 220px;
@@ -96,7 +100,17 @@ button p{
     width: 100%;
     height: 30vh;
 }
-
+.v{
+    display: flex;
+    flex-direction: column;
+}
+.aleft{
+    align-items: start;
+    text-align: justify;
+}
+.aleft > *{
+    text-align: justify;
+}
 .bold{
     font-weight: bold;
 }
