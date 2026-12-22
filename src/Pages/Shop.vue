@@ -23,7 +23,7 @@ const totalPrice = computed(() => {
 const isOrderOpen = ref(false);
 
 const cartItems = computed(() => {
-    return products.value.filter(item => item.count > 0)
+    return products.value.filter(item => item.count > 0);
 })
 
 const goToOrder = () => {
@@ -32,13 +32,21 @@ const goToOrder = () => {
     }
     isOrderOpen.value = true
 }
+
+const scrollToId = (id) => {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
 onMounted(() => {
     fetch("/food.json")
     .then(e => e.json())
     .then(d => d.forEach(feed => {
         feed.count = 0;
         products.value.push(feed)
-    }))
+    }));
 });
 </script>
 
@@ -50,7 +58,10 @@ onMounted(() => {
         </section>
 
         <section>
-            <article v-for="item in products" :key="item.id" class="aleft">
+            <div class="prew-list">
+                <img class="prew" v-for="item in products" :key="item.id" :src="item.image" @click="scrollToId(item.id)"/>
+            </div>
+            <article v-for="item in products" :key="item.id" :id="item.id" class="aleft">
                 <img :src="item.image" :alt="item.title" />
 
                 <h4 class="dark-text">{{ item.title }}</h4>
@@ -104,5 +115,15 @@ onMounted(() => {
 
 .down {
     height: 50px;
+}
+.prew{
+    height: 50px;
+    width: auto;
+    margin-right: 10px;
+    border-radius: 20px;
+}
+.prew-list{
+    display: flex;
+    flex-direction: row;
 }
 </style>
