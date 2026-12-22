@@ -1,33 +1,8 @@
 <script setup>
 import OrderPP from '@/Components/OrderPP.vue'
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
-const products = ref([
-    {
-        id: 1,
-        title: 'Овсяноблин с ягодами',
-        weight: '310 ккал, 21 грамм белка',
-        price: 350,
-        image: '/img/d1.png',
-        count: 0
-    },
-    {
-        id: 2,
-        title: 'Омлет с овощами',
-        weight: '280 ккал, 24 грамм белка',
-        price: 450,
-        image: '/img/d2.png',
-        count: 0
-    },
-    {
-        id: 3,
-        title: 'Смузи-боул',
-        weight: '330 ккал, 12 грамм белка',
-        price: 650,
-        image: '/img/d3.png',
-        count: 0
-    }
-])
+const products = ref([])
 
 const addToCart = (item) => {
     item.count++
@@ -41,7 +16,7 @@ const removeFromCart = (item) => {
 
 const totalPrice = computed(() => {
     let Price = 0;
-    products.value.forEach(e => {Price += e.price * e.count});
+    products.value.forEach(e => { Price += e.price * e.count });
     return Price;
 })
 
@@ -57,6 +32,14 @@ const goToOrder = () => {
     }
     isOrderOpen.value = true
 }
+onMounted(() => {
+    fetch("/food.json")
+    .then(e => e.json())
+    .then(d => d.forEach(feed => {
+        feed.count = 0;
+        products.value.push(feed)
+    }))
+});
 </script>
 
 <template>
@@ -96,31 +79,30 @@ const goToOrder = () => {
             <div class="down"></div>
         </section>
     </main>
-    <OrderPP
-            :is-open="isOrderOpen"
-            :items="cartItems"
-            @close="isOrderOpen = false"
-        />
+    <OrderPP :is-open="isOrderOpen" :items="cartItems" @close="isOrderOpen = false" />
 </template>
 
 <style lang="css" scoped>
-.round-section{
+.round-section {
     border-radius: 28px;
     display: flex;
     justify-content: space-between;
     width: 30%;
 }
-.round-section *{
+
+.round-section * {
     height: fit-content;
 }
-.down-button{
+
+.down-button {
     position: fixed;
     z-index: 20;
     bottom: 10px;
     width: 90%;
     max-width: 1050px;
 }
-.down{
+
+.down {
     height: 50px;
 }
 </style>
